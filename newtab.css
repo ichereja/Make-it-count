@@ -1,0 +1,222 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: 'Jersey 10', 'Courier New', monospace;
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.message {
+  margin-bottom: 5rem;
+  font-size: 1.5rem;
+  letter-spacing: 1em;
+  opacity: 0.5;
+  text-transform: uppercase;
+  /* letter-spacing pushes text right; offset so it appears centered */
+  padding-left: 1em;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.25; }
+}
+
+.countdown {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.value {
+  font-size: 9rem;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.label {
+  font-size: 1rem;
+  margin-top: 1rem;
+  opacity: 0.4;
+  letter-spacing: 0.4em;
+  /* offset for letter-spacing visual centering */
+  padding-left: 0.4em;
+}
+
+.progress-wrap {
+  margin-top: 5rem;
+  width: 100%;
+  max-width: 64rem;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.progress {
+  width: 100%;
+  display: flex;
+  gap: 2px;
+  height: 0.75rem;
+}
+
+.progress .seg {
+  flex: 1;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.progress .seg.done {
+  background: #fff;
+}
+
+.progress .seg.current {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress .seg.current .fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #fff;
+  opacity: 0.9;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.percent {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  font-size: 1rem;
+  opacity: 0.4;
+  letter-spacing: 0.4em;
+  font-variant-numeric: tabular-nums;
+  padding-left: 0.4em;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 20;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+}
+
+.settings-btn {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 30;
+  background: transparent;
+  border: none;
+  color: #fff;
+  opacity: 0.15;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: opacity 0.2s ease;
+}
+
+.settings-btn:hover {
+  opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .value { font-size: 6rem; }
+  .countdown { gap: 2rem; }
+  .label { font-size: 0.875rem; }
+  .percent { font-size: 0.875rem; }
+}
+
+@media (max-width: 767px) {
+  .message {
+    font-size: 1.125rem;
+    letter-spacing: 0.6em;
+    padding-left: 0.6em;
+    margin-bottom: 3rem;
+  }
+  .value { font-size: 3.75rem; }
+  .countdown { gap: 1rem; }
+  .label {
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
+    margin-top: 1rem;
+  }
+  .progress-wrap {
+    margin-top: 4rem;
+    padding: 0 0.5rem;
+  }
+  .progress {
+    height: 0.5rem;
+    gap: 1px;
+  }
+  .percent {
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
+  }
+}
+
+@media (max-width: 479px) {
+  .message {
+    font-size: 0.875rem;
+  }
+  .value { font-size: 3rem; }
+  .countdown { gap: 0.75rem; }
+  .label {
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    padding-left: 0.1em;
+  }
+}
