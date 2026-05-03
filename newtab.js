@@ -58,9 +58,14 @@ function updateProgress(stats, expectedAge) {
   }
 }
 
+function parseLocalDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
 function computeStats(birthDate, expectedAge) {
-  const birth = new Date(birthDate);
-  const death = new Date(birthDate);
+  const birth = parseLocalDate(birthDate);
+  const death = parseLocalDate(birthDate);
   death.setFullYear(death.getFullYear() + expectedAge);
   const totalDuration = death.getTime() - birth.getTime();
   const elapsed = Date.now() - birth.getTime();
@@ -77,7 +82,7 @@ function computeStats(birthDate, expectedAge) {
 }
 
 function computeTimeLeft(birthDate, expectedAge) {
-  const birth = new Date(birthDate);
+  const birth = parseLocalDate(birthDate);
   const death = new Date(birth);
   death.setFullYear(death.getFullYear() + expectedAge);
   const now = new Date();
@@ -108,7 +113,7 @@ function computeTimeLeft(birthDate, expectedAge) {
 }
 
 function isBirthday(birthDate) {
-  const birth = new Date(birthDate);
+  const birth = parseLocalDate(birthDate);
   const today = new Date();
   return birth.getMonth() === today.getMonth() && birth.getDate() === today.getDate();
 }
